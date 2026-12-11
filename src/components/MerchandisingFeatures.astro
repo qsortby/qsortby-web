@@ -13,6 +13,7 @@
  * astro-style-scoping note this mistake produced once already.
  */
 import VisitorFeeds from './VisitorFeeds.astro';
+import { photo } from '../catalog';
 ---
 <div class="split-list">
   <!-- 1 — build & sort themselves -->
@@ -23,7 +24,7 @@ import VisitorFeeds from './VisitorFeeds.astro';
     </div>
     <div class="mf-viz">
       <div class="mf-panel">
-        <span class="mf-label">Collection &middot; Summer Essentials</span>
+        <span class="mf-label">Collection &middot; Candles</span>
         <div class="mf-rule"><span>Ranking rule</span><b>Best selling</b></div>
         <div class="mf-sched">
           <span class="mf-chip on">Rolling &middot; 24h</span>
@@ -58,16 +59,16 @@ import VisitorFeeds from './VisitorFeeds.astro';
   <div class="split rv">
     <div class="mf-copy">
       <h2>Group related products to guide discovery</h2>
-      <p class="lead">Pairing rules keep the products you want shown together, by vendor, type, or tag, actually together, holding their spot through every re-sort so shoppers see the full look, not scattered pieces they have to hunt for.</p>
+      <p class="lead">Pairing rules keep the products you want shown together, by vendor, type, or tag, actually together, holding their spot through every re-sort so shoppers see the full set, not scattered pieces they have to hunt for.</p>
     </div>
     <div class="mf-viz">
       <div class="mf-panel">
-        <span class="mf-label">Grouped &middot; Outerwear</span>
+        <span class="mf-label">Grouped &middot; Candle care</span>
         <div class="mf-groupbox">
-          <span class="gthumb mf-gt"><img src="/products/tee.svg" alt="" loading="lazy" decoding="async" /></span>
-          <span class="gthumb mf-gt"><img src="/products/sneaker.svg" alt="" loading="lazy" decoding="async" /></span>
-          <span class="gthumb mf-gt"><img src="/products/cap.svg" alt="" loading="lazy" decoding="async" /></span>
-          <span class="gthumb mf-gt"><img src="/products/tote.svg" alt="" loading="lazy" decoding="async" /></span>
+          <span class="gthumb mf-gt"><img src={photo('fig-candle')} alt="" loading="lazy" decoding="async" /></span>
+          <span class="gthumb mf-gt"><img src={photo('wick-trimmer')} alt="" loading="lazy" decoding="async" /></span>
+          <span class="gthumb mf-gt"><img src={photo('candle-snuffer')} alt="" loading="lazy" decoding="async" /></span>
+          <span class="gthumb mf-gt"><img src={photo('care-kit')} alt="" loading="lazy" decoding="async" /></span>
         </div>
         <div class="mf-run"><i></i>Held together through every re-sort</div>
       </div>

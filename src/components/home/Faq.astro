@@ -1,0 +1,54 @@
+---
+import { FAQ_CATEGORIES } from '../../faqs';
+
+// The homepage FAQ is a pick from the /faqs source, never its own copy.
+const HOME_FAQ = [
+  'Does QSortby require theme code changes?',
+  'How long does setup take?',
+  'Does QSortby have a free plan?',
+  'How does QSortby handle sold-out products?',
+  'Can I keep related products grouped together?',
+];
+const allFaq = FAQ_CATEGORIES.flatMap((c) => c.items);
+const faq = HOME_FAQ.map((q) => {
+  const item = allFaq.find((f) => f.q === q);
+  if (!item) throw new Error(`Homepage FAQ "${q}" is not in src/faqs.ts`);
+  return item;
+});
+const arrow = '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+---
+<!-- ===================== FAQ ===================== -->
+<section class="sec hq-faq" style="padding-top:0">
+  <div class="wrap hq-w hq-faqgrid">
+    <div class="rv">
+      <span class="hq-eb"><span class="d"></span>Questions</span>
+      <h2>Questions merchants ask.</h2>
+      <a href="/faqs" class="hq-link">All questions <Fragment set:html={arrow} /></a>
+    </div>
+    <div class="hq-qs rv">
+      {faq.map((f) => (
+        <details>
+          <summary>{f.q}<span class="pm"></span></summary>
+          <div class="ans" set:html={f.a} />
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .hq-faqgrid h2 { font-weight:700; letter-spacing:-.03em; line-height:1.08; color:var(--ink); }
+  .hq-faqgrid { display:grid; gap:28px; }
+  @media (min-width:900px){ .hq-faqgrid { grid-template-columns:.8fr 1.4fr; gap:56px; } }
+  .hq-faqgrid h2 { margin-top:14px; font-size:clamp(2rem,3.6vw,2.8rem); max-width:10ch; }
+  .hq-qs details { border-top:1px solid var(--line); }
+  .hq-qs details:last-child { border-bottom:1px solid var(--line); }
+  .hq-qs summary { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:20px 0; cursor:pointer; list-style:none;
+    font-size:1.0625rem; font-weight:650; color:var(--ink); }
+  .hq-qs summary::-webkit-details-marker { display:none; }
+  .hq-qs .pm { position:relative; width:14px; height:14px; flex:none; }
+  .hq-qs .pm::before, .hq-qs .pm::after { content:""; position:absolute; left:0; right:0; top:6px; height:2px; border-radius:2px; background:var(--green); transition:transform .2s; }
+  .hq-qs .pm::after { transform:rotate(90deg); }
+  .hq-qs details[open] .pm::after { transform:rotate(0); }
+  .hq-qs .ans { padding:0 0 20px; font-size:var(--fs-body); line-height:1.65; color:var(--ink-2); max-width:62ch; }
+</style>

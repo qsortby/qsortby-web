@@ -1,4 +1,5 @@
 ---
+import { photo, productName } from '../catalog';
 /**
  * UPSELL AI — "how it works" detail, five sections under the page's How-it-works
  * steps. Same shape as components/MerchandisingFeatures.astro: copy + one
@@ -50,8 +51,8 @@ const SURFACES = [
         <span class="uf-label" style="margin-top:18px">Only show when</span>
         <div class="uf-chips">
           <span class="uf-chip">Cart &gt; $50</span>
-          <span class="uf-chip">Tag: outdoor</span>
-          <span class="uf-chip">Vendor: Trailhead</span>
+          <span class="uf-chip">Tag: candles</span>
+          <span class="uf-chip">Vendor: Saltmoor</span>
         </div>
       </div>
     </div>
@@ -70,12 +71,12 @@ const SURFACES = [
     </div>
     <div class="uf-viz">
       <div class="uf-panel">
-        <span class="uf-label">Trail Runner &middot; related lists &middot; rebuilt nightly</span>
+        <span class="uf-label">{productName('fig-candle')} &middot; related lists &middot; rebuilt nightly</span>
         {[
-          { k: 'Bought together', items: ['Steel Bottle', 'Trail Socks', 'Running Cap'] },
-          { k: 'Added together', items: ['Trail Socks', 'Everyday Tee'] },
-          { k: 'Viewed together', items: ['Field Watch', 'Studio Headphones'] },
-          { k: 'Similar', items: ['Road Runner', 'Trail Runner GTX'] },
+          { k: 'Bought together', items: ['Brass Wick Trimmer', 'Candle Snuffer', 'Wick Care Kit'] },
+          { k: 'Added together', items: ['Candle Snuffer', 'Linen Room Spray'] },
+          { k: 'Viewed together', items: ['Rose Gift Set', 'Noir Eau de Parfum'] },
+          { k: 'Similar', items: ['Amber Candle Duo', 'Travel Candle Set'] },
         ].map((l) => (
           <div class="uf-list">
             <span class="uf-list-k">{l.k}</span>
@@ -95,18 +96,18 @@ const SURFACES = [
     <div class="uf-viz">
       <div class="uf-panel">
         <div class="uf-grow skip">
-          <span class="gthumb"><img src="/products/sneaker.svg" alt="" loading="lazy" decoding="async" /></span>
-          <span class="uf-gn">Trail Runner</span>
+          <span class="gthumb"><img src={photo('fig-candle')} alt="" loading="lazy" decoding="async" /></span>
+          <span class="uf-gn">{productName('fig-candle')}</span>
           <span class="uf-gtag">Already in cart</span>
         </div>
         <div class="uf-grow skip">
-          <span class="gthumb"><img src="/products/headphones.svg" alt="" loading="lazy" decoding="async" /></span>
-          <span class="uf-gn">Studio Headphones</span>
+          <span class="gthumb"><img src={photo('aroma-diffuser')} alt="" loading="lazy" decoding="async" /></span>
+          <span class="uf-gn">{productName('aroma-diffuser')}</span>
           <span class="uf-gtag">Out of stock</span>
         </div>
         <div class="uf-grow ok">
-          <span class="gthumb"><img src="/products/bottle.svg" alt="" loading="lazy" decoding="async" /></span>
-          <span class="uf-gn">Steel Bottle</span>
+          <span class="gthumb"><img src={photo('diffuser-refill')} alt="" loading="lazy" decoding="async" /></span>
+          <span class="uf-gn">{productName('diffuser-refill')}</span>
           <span class="uf-gtag ok">$18 &middot; closes the gap</span>
         </div>
       </div>
@@ -126,13 +127,13 @@ const SURFACES = [
         <div class="uf-moods">
           <div class="uf-mood">
             <span class="uf-mood-h">Replacing something</span>
-            <div class="uf-mrow"><span class="gthumb"><img src="/products/box.svg" alt="" loading="lazy" decoding="async" /></span><span>Refill Pack</span></div>
-            <div class="uf-mrow"><span class="gthumb"><img src="/products/candle-tin.svg" alt="" loading="lazy" decoding="async" /></span><span>Care Kit</span></div>
+            <div class="uf-mrow"><span class="gthumb"><img src={photo('refill-pack')} alt="" loading="lazy" decoding="async" /></span><span>Refill Pack</span></div>
+            <div class="uf-mrow"><span class="gthumb"><img src={photo('care-kit')} alt="" loading="lazy" decoding="async" /></span><span>Wick Care Kit</span></div>
           </div>
           <div class="uf-mood accent">
             <span class="uf-mood-h b">Buying a gift</span>
-            <div class="uf-mrow on"><span class="gthumb"><img src="/products/mug.svg" alt="" loading="lazy" decoding="async" /></span><span>Gift Wrap</span></div>
-            <div class="uf-mrow"><span class="gthumb"><img src="/products/watch.svg" alt="" loading="lazy" decoding="async" /></span><span>Premium Upgrade</span></div>
+            <div class="uf-mrow on"><span class="gthumb"><img src={photo('gift-box')} alt="" loading="lazy" decoding="async" /></span><span>Gift Wrap</span></div>
+            <div class="uf-mrow"><span class="gthumb"><img src={photo('rose-gift-set')} alt="" loading="lazy" decoding="async" /></span><span>Rose Gift Set</span></div>
           </div>
         </div>
         <p class="uf-mood-cap">Same cart, same moment — two reasons for the visit, two different suggestions.</p>

@@ -1,0 +1,191 @@
+{
+  "store": "Saltmoor",
+  "note": "Fictional home-fragrance store used in every product mock on the site. Prices match the apparel catalog they replaced, so every cart total and free-shipping gap on the site stays true.",
+  "style": "Professional e-commerce studio product photograph. A single product, centered, front three-quarter view from slightly above, the product filling about 70 percent of the frame height. Soft diffused studio lighting from the upper left, a gentle soft contact shadow directly beneath. Seamless pure white background. Any label on the product is a small plain cream label printed with only the single word SALTMOOR in thin black serif capital letters (one word, no hyphen). Metal tools and products without a label stay plain, with no label at all. No other text, letters, numbers or logos anywhere. Sharp focus, high detail, photorealistic, minimalist, calm natural palette.",
+  "products": [
+    {
+      "slug": "fig-candle",
+      "name": "Fig & Cedar Candle",
+      "replaces": "Trail Runner",
+      "seed": 101,
+      "subject": "a large three-wick scented candle in a wide smoked amber glass vessel, creamy white wax with three unlit cotton wicks, a matte black metal lid leaning against the side of the vessel"
+    },
+    {
+      "slug": "room-spray",
+      "name": "Linen Room Spray",
+      "replaces": "Everyday Tee",
+      "seed": 102,
+      "subject": "a tall slim frosted glass room spray bottle with a matte white pump spray top, pale sage green tinted liquid inside"
+    },
+    {
+      "slug": "wick-trimmer",
+      "name": "Brass Wick Trimmer",
+      "replaces": "Classic Cap",
+      "seed": 103,
+      "subject": "a brushed brass candle wick trimmer with long scissor handles and an angled cutting head, lying diagonally"
+    },
+    {
+      "slug": "aroma-diffuser",
+      "name": "Stone Aroma Diffuser",
+      "replaces": "Chrono Watch",
+      "seed": 104,
+      "subject": "an ultrasonic aroma diffuser with a smooth matte sandstone ceramic cover in a rounded cone shape, a thin soft wisp of white mist rising from the small opening at the top"
+    },
+    {
+      "slug": "travel-trio",
+      "name": "Travel Candle Set",
+      "replaces": "Canvas Tote",
+      "seed": 205,
+      "subject": "exactly three small round brushed silver tin travel candles, arranged in a neat triangle, cream white wax with unlit wicks, one lid off leaning against the tins"
+    },
+    {
+      "slug": "diffuser-refill",
+      "name": "Reed Diffuser Refill",
+      "replaces": "Steel Water Bottle",
+      "seed": 206,
+      "subject": "a wide squat clear glass refill bottle of reed diffuser oil, short and round like a small flask, with a ribbed black plastic screw cap, pale golden oil inside"
+    },
+    {
+      "slug": "perfume-noir",
+      "name": "Noir Eau de Parfum",
+      "replaces": "Studio Headphones",
+      "seed": 107,
+      "subject": "a heavy rectangular eau de parfum bottle of dark smoky black tinted glass with a square matte black cap"
+    },
+    {
+      "slug": "perfume-oud",
+      "name": "Oud Eau de Parfum",
+      "replaces": "Field Watch",
+      "seed": 108,
+      "subject": "a heavy faceted glass eau de parfum bottle filled with deep amber brown liquid, topped with a polished gold metal cap"
+    },
+    {
+      "slug": "wax-melts",
+      "name": "Wax Melts",
+      "replaces": "Ceramic Mug",
+      "seed": 109,
+      "subject": "a clear clamshell tray of six cream and blush pink scented wax melt cubes, with one cube taken out and resting beside the tray"
+    },
+    {
+      "slug": "candle-snuffer",
+      "name": "Candle Snuffer",
+      "replaces": "Trail Socks (text only)",
+      "seed": 110,
+      "subject": "a matte black metal candle snuffer with a long slender handle and a small bell-shaped cap, lying diagonally"
+    },
+    {
+      "slug": "gift-box",
+      "name": "Gift Wrap",
+      "replaces": "Ceramic Mug (gift wrap row)",
+      "seed": 111,
+      "subject": "a square gift box wrapped in textured cream paper and tied with a thin sage green silk ribbon bow"
+    },
+    {
+      "slug": "rose-gift-set",
+      "name": "Rose Gift Set",
+      "replaces": "perfume-rose.svg",
+      "seed": 112,
+      "subject": "a gift set in an open rigid blush pink box lined with tissue paper, holding a round blush pink tinted glass perfume bottle with a gold cap and a small candle in a blush ceramic jar"
+    },
+    {
+      "slug": "amber-candle-duo",
+      "name": "Amber Candle Duo",
+      "replaces": "candle-amber.svg",
+      "seed": 313,
+      "subject": "a pair of two separate medium scented candles, each in its own amber glass jar with a light oak wooden lid, the two jars standing side by side, one lid off and leaning against a jar"
+    },
+    {
+      "slug": "reed-diffuser",
+      "name": "Reed Diffuser",
+      "replaces": "diffuser-reed.svg",
+      "seed": 214,
+      "subject": "a reed diffuser: a matte white ceramic bottle with about ten thin straight natural rattan reed sticks fanning out of the narrow neck"
+    },
+    {
+      "slug": "care-kit",
+      "name": "Wick Care Kit",
+      "replaces": "Care Kit (candle-tin.svg)",
+      "seed": 215,
+      "subject": "a candle care tool set of three small brushed brass tools lying side by side on a folded natural linen cloth: a wick trimmer with scissor handles, a small bell-shaped candle snuffer on a long handle, and a slim wick dipper. No candle in the picture"
+    },
+    {
+      "slug": "refill-pack",
+      "name": "Refill Pack, 500ml",
+      "replaces": "box.svg",
+      "seed": 116,
+      "subject": "a large 500 ml amber glass refill bottle for room spray with a brushed aluminium screw cap and a blank paper label"
+    },
+    {
+      "slug": "travel-candle",
+      "name": "Travel Candle",
+      "replaces": "candle-tin.svg",
+      "seed": 117,
+      "subject": "a single small round brushed silver tin travel candle with cream wax and an unlit wick, its lid leaning against the side"
+    }
+  ],
+  "scenes": [
+    {
+      "slug": "store-table",
+      "use": "home hero",
+      "w": 1536,
+      "h": 1280,
+      "seed": 31,
+      "webpWidth": 1400,
+      "prompt": "Photorealistic editorial interior and product photograph for a premium brand website, full-frame camera, 35mm lens, soft warm natural window light, calm muted palette of cream, light oak, amber glass and sage green, no people, no hands. Inside a small boutique home fragrance shop: a central light oak display table styled with amber glass candles of several sizes, white ceramic reed diffusers, faceted perfume bottles, travel candle tins and cream gift boxes tied with sage green ribbon. Light oak wall shelves lined with more candles behind, softly out of focus, a large window letting in morning light, a linen runner on the table. Every product label is a small plain cream label printed with only the single word SALTMOOR in thin black serif capital letters, spelled exactly S-A-L-T-M-O-O-R, and no other text anywhere in the picture."
+    },
+    {
+      "slug": "store-shelf",
+      "use": "home bento photo card",
+      "w": 1024,
+      "h": 1280,
+      "seed": 33,
+      "webpWidth": 900,
+      "prompt": "Photorealistic editorial interior and product photograph for a premium brand website, full-frame camera, 35mm lens, soft warm natural window light, calm muted palette of cream, light oak, amber glass and sage green, no people, no hands. Close view of light oak shop shelves neatly merchandised with amber glass candles, white reed diffusers, frosted room spray bottles and stacked silver travel candle tins, warm side light, shallow depth of field. Every product label is a small plain cream label printed with only the single word SALTMOOR in thin black serif capital letters, spelled exactly S-A-L-T-M-O-O-R, and no other text anywhere in the picture."
+    },
+    {
+      "slug": "order-box",
+      "use": "home photo band",
+      "w": 1024,
+      "h": 1024,
+      "seed": 21,
+      "webpWidth": 900,
+      "prompt": "Photorealistic editorial interior and product photograph for a premium brand website, full-frame camera, 35mm lens, soft warm natural window light, calm muted palette of cream, light oak, amber glass and sage green, no people, no hands, no text, no words, no logos, no signage anywhere. Top-down flat lay on a light oak table of an open kraft shipping box lined with cream tissue paper, holding an amber glass candle and a brass wick trimmer, with a sage green ribbon, a folded blank cream thank-you card and a few dried eucalyptus sprigs beside the box."
+    },
+    {
+      "slug": "living-room",
+      "use": "home photo band",
+      "w": 1600,
+      "h": 896,
+      "seed": 21,
+      "webpWidth": 1400,
+      "prompt": "Photorealistic editorial interior and product photograph for a premium brand website, full-frame camera, 35mm lens, soft warm natural window light, calm muted palette of cream, light oak, amber glass and sage green, no people, no hands, no text, no words, no logos, no signage anywhere. A cozy living room corner in the evening, no people: a cream linen sofa with a soft knit blanket, a low oak coffee table with a lit candle in an amber glass jar, a white ceramic reed diffuser and an open book, a warm table lamp glowing, plants, calm and inviting."
+    },
+    {
+      "slug": "storefront",
+      "use": "design variants: full-bleed hero",
+      "w": 1600,
+      "h": 1024,
+      "seed": 41,
+      "webpWidth": 1600,
+      "prompt": "Photorealistic editorial interior and product photograph for a premium brand website, full-frame camera, 35mm lens, soft warm natural light, calm muted palette of cream, light oak, amber glass and sage green, no people, no hands. The street front of a small boutique home fragrance shop on a quiet European street in soft early evening light, no people. Cream painted facade, a large shop window glowing warm from inside, the window display styled with amber glass candles, white reed diffusers and cream gift boxes tied with sage green ribbon, a sage green wooden door, two potted olive trees by the entrance. Above the window a simple painted sign reads SALTMOOR in black serif capital letters, one word, no hyphen. No other text, letters or logos anywhere."
+    },
+    {
+      "slug": "flatlay",
+      "use": "design variants: photo with empty space on the left for copy",
+      "w": 1600,
+      "h": 896,
+      "seed": 42,
+      "webpWidth": 1400,
+      "prompt": "Photorealistic editorial interior and product photograph for a premium brand website, full-frame camera, 35mm lens, soft warm natural light, calm muted palette of cream, light oak, amber glass and sage green, no people, no hands. Top-down flat lay on soft cream linen: two amber glass candles with plain cream labels, a white ceramic reed diffuser lying beside its loose reeds, a brass wick trimmer, a cream gift box tied with sage green ribbon and a few dried eucalyptus sprigs, all arranged in the right half of the frame, the left half left as calm empty cream linen. Each label is a small plain cream label printed with only the single word SALTMOOR in thin black serif capital letters, one word, no hyphen. No other text anywhere."
+    },
+    {
+      "slug": "packing",
+      "use": "design variants: orders and after-purchase",
+      "w": 1024,
+      "h": 1280,
+      "seed": 42,
+      "webpWidth": 900,
+      "prompt": "Photorealistic editorial interior and product photograph for a premium brand website, full-frame camera, 35mm lens, soft warm natural light, calm muted palette of cream, light oak, amber glass and sage green, no people, no hands. A tidy packing table in the back room of a small home fragrance shop, no people, no hands: kraft shipping boxes, cream tissue paper, sage green ribbon spools, a few amber glass candles and white reed diffusers waiting to be packed, a roll of brown paper, light oak shelves behind, morning window light. Labels are small plain cream labels with only the single word SALTMOOR in thin black serif capital letters, one word, no hyphen. No other text anywhere."
+    }
+  ]
+}

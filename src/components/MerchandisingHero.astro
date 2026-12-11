@@ -1,4 +1,5 @@
 ---
+import { photo, productName, type Slug } from '../catalog';
 /**
  * MERCHANDISING HERO ILLUSTRATION — /features/merchandising.
  *
@@ -17,19 +18,20 @@
  *     every other animated card on the site, so "auto sort" is shown, not
  *     just claimed.
  */
-const GRID = [
-  { name: 'Everyday Tee', slug: 'tee', swap: 'down' },
-  { name: 'Trail Runner', slug: 'sneaker', swap: 'up' },
-  { name: 'Classic Cap', slug: 'cap' },
-  { name: 'Canvas Tote', slug: 'tote' },
-  { name: 'Chrono Watch', slug: 'watch', swap: 'down' },
-  { name: 'Steel Water Bottle', slug: 'bottle', swap: 'up' },
+// Saltmoor products (src/catalog.ts).
+const GRID: { slug: Slug; swap?: 'up' | 'down' }[] = [
+  { slug: 'room-spray', swap: 'down' },
+  { slug: 'fig-candle', swap: 'up' },
+  { slug: 'wick-trimmer' },
+  { slug: 'travel-trio' },
+  { slug: 'aroma-diffuser', swap: 'down' },
+  { slug: 'reed-diffuser', swap: 'up' },
 ];
 ---
 <div class="fx-stage" aria-hidden="true">
   <div class="fx-row">
     <div class="fx-back">
-      <span class="offer-ck">What each sort earned &middot; Summer Essentials</span>
+      <span class="offer-ck">What each sort earned &middot; Candles</span>
       <div class="offer-sliders">
         <div class="offer-sl"><span>Manual</span><i style="--w:40%"></i><b>$1.9k</b></div>
         <div class="offer-sl"><span>Best selling</span><i style="--w:75%"></i><b>$3.6k</b></div>
@@ -40,14 +42,14 @@ const GRID = [
     </div>
 
     <div class="fx-front">
-      <div class="us-chrome"><i></i><i></i><i></i><span>your-store.com/collections/all</span></div>
+      <div class="us-chrome"><i></i><i></i><i></i><span>your-store.com/collections/candles</span></div>
       <div class="mh-collhead"><span class="mh-live"><i></i>Live</span><span>Best selling</span></div>
       <div class="rw-grid mh-grid">
         {GRID.map((p, i) => (
           <div class={`rw-card${p.swap ? ' swap' + (p.swap === 'up' ? 'l' : 'r') : ''}`}>
             <span class="rw-cbody">
-              <span class="rw-th"><img src={`/products/${p.slug}.svg`} alt="" width="120" height="120" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" /></span>
-              <span class="rw-nm">{p.name}</span>
+              <span class="rw-th"><img src={photo(p.slug)} alt="" width="120" height="120" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" /></span>
+              <span class="rw-nm">{productName(p.slug)}</span>
               {p.swap ? (
                 <span class="rw-dstack">
                   <span class={`rw-d a d${p.swap}`}>{p.swap === 'up' ? '▲ 1' : '▼ 1'}</span>
@@ -112,7 +114,7 @@ const GRID = [
      global.css translate a swapping tile by `calc(100% + 12px)`, a value
      hardcoded to that gap, so only the tile's own padding/thumb/type shrink
      here, never the grid geometry the keyframes assume. Names go single-line
-     with an ellipsis: at this width "Steel Water Bottle" wrapping to 3 lines
+     with an ellipsis: at this width "Stone Aroma Diffuser" wrapping to 3 lines
      is what blew the card heights out of sync with `.mh-app` last time. */
   .mh-grid .rw-cbody { padding:13px 6px 10px; }
   .mh-grid .rw-cbody .rw-th { width:34px; height:34px; }

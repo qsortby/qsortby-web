@@ -8,28 +8,32 @@
  *   03 Upsell     the cart drawer offers that same paired product; it gets
  *                 added, free shipping unlocks, the order grows.
  *
- * One product thread runs through all three (Trail Runner → Classic Cap) so
- * it reads as one engine, not three widgets.
+ * One product thread runs through all three (Fig & Cedar Candle → Brass Wick
+ * Trimmer) so it reads as one engine, not three widgets.
+ *
+ * The store is Saltmoor, the site's fictional demo shop (src/catalog.ts). The
+ * cart maths hangs on these prices: $64 + $22 = $86, and a $80 free-shipping
+ * line is "$16 away" at $64. Change a price and re-check all three.
  *
  * Layout: a step switcher above a store window. Tiles are absolutely
  * positioned and sized off the window's inline size (container query units);
  * each tile carries its (col,row) for every layout as CSS vars and `data-l`
  * on the root picks the set, so a re-order is a plain transform transition.
- * Product art lives in public/products/hero/ (transparent, drawn for this
- * visual) on a per-product tint, like studio product shots.
+ * Product photos fill each tile, like a real store grid (photo(), catalog.ts).
  *
  * Timeline: inline script below. Reduced motion → no autoplay; the sorted
  * layout shows and the step buttons switch states on click.
  */
+import { STORE, photo, productName, type Slug } from '../catalog';
 type Pos = [number, number];
-type Tile = { id: string; name: string; art: string; tint: string; price: string; raw: Pos; sorted: Pos; paired: Pos; out?: boolean };
+type Tile = { id: string; slug: Slug; price: string; raw: Pos; sorted: Pos; paired: Pos; out?: boolean };
 const TILES: Tile[] = [
-  { id: 'run', name: 'Trail Runner',       art: 'runner', tint: '#E6ECF0', price: '$64',  raw: [0, 1], sorted: [0, 0], paired: [0, 0] },
-  { id: 'tee', name: 'Everyday Tee',       art: 'tee',    tint: '#E5EEE7', price: '$28',  raw: [1, 0], sorted: [1, 0], paired: [2, 0] },
-  { id: 'cap', name: 'Classic Cap',        art: 'cap',    tint: '#E1ECE6', price: '$22',  raw: [2, 1], sorted: [1, 1], paired: [1, 0] },
-  { id: 'wat', name: 'Chrono Watch',       art: 'watch',  tint: '#F0E9DE', price: '$149', raw: [1, 1], sorted: [2, 0], paired: [0, 1] },
-  { id: 'tot', name: 'Canvas Tote',        art: 'tote',   tint: '#F1EBDF', price: '$36',  raw: [2, 0], sorted: [0, 1], paired: [1, 1] },
-  { id: 'bot', name: 'Steel Water Bottle', art: 'bottle', tint: '#E7EBEF', price: '$18',  raw: [0, 0], sorted: [2, 1], paired: [2, 1], out: true },
+  { id: 'run', slug: 'fig-candle',      price: '$64',  raw: [0, 1], sorted: [0, 0], paired: [0, 0] },
+  { id: 'tee', slug: 'room-spray',      price: '$28',  raw: [1, 0], sorted: [1, 0], paired: [2, 0] },
+  { id: 'cap', slug: 'wick-trimmer',    price: '$22',  raw: [2, 1], sorted: [1, 1], paired: [1, 0] },
+  { id: 'wat', slug: 'aroma-diffuser',  price: '$149', raw: [1, 1], sorted: [2, 0], paired: [0, 1] },
+  { id: 'tot', slug: 'travel-trio',     price: '$36',  raw: [2, 0], sorted: [0, 1], paired: [1, 1] },
+  { id: 'bot', slug: 'diffuser-refill', price: '$18',  raw: [0, 0], sorted: [2, 1], paired: [2, 1], out: true },
 ];
 const STEPS = [
   { label: 'Auto-sort', note: 'Ranks the collection on live sales and stock.' },
@@ -37,8 +41,9 @@ const STEPS = [
   { label: 'Upsell',    note: 'Offers the pair in the cart, at checkout and after.' },
 ];
 const vars = (t: Tile) =>
-  `--rx:${t.raw[0]};--ry:${t.raw[1]};--sx:${t.sorted[0]};--sy:${t.sorted[1]};--px:${t.paired[0]};--py:${t.paired[1]};--tint:${t.tint}`;
-const art = (n: string) => `/products/hero/${n}.svg`;
+  `--rx:${t.raw[0]};--ry:${t.raw[1]};--sx:${t.sorted[0]};--sy:${t.sorted[1]};--px:${t.paired[0]};--py:${t.paired[1]}`;
+const LEAD = productName('fig-candle');
+const PAIR = productName('wick-trimmer');
 ---
 <div class="hf" data-l="sorted" data-step="0" data-cart="off">
   <div class="hf-ctl">
@@ -56,8 +61,8 @@ const art = (n: string) => `/products/hero/${n}.svg`;
 
   <div class="hf-win" aria-hidden="true">
     <div class="hf-nav">
-      <span class="hf-store">Field&nbsp;&amp;&nbsp;Co.</span>
-      <span class="hf-links"><i>Shop</i><i>New in</i><i>Journal</i></span>
+      <span class="hf-store">{STORE}</span>
+      <span class="hf-links"><i>Candles</i><i>Diffusers</i><i>Gifts</i></span>
       <span class="hf-bag">
         <svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7zM9 8a3 3 0 0 1 6 0"/></svg>
         <b class="hf-count"><span class="k1">1</span><span class="k2">2</span></b>
@@ -68,7 +73,7 @@ const art = (n: string) => `/products/hero/${n}.svg`;
       <div class="hf-head">
         <div>
           <span class="hf-crumb">Collections</span>
-          <span class="hf-coll">Best of Summer</span>
+          <span class="hf-coll">Home fragrance</span>
         </div>
         <span class="hf-sort">
           <span class="hf-sl">Sort</span>
@@ -80,13 +85,13 @@ const art = (n: string) => `/products/hero/${n}.svg`;
         {TILES.map((t, i) => (
           <div class={`hf-t hf-p-${t.id}${t.out ? ' is-out' : ''}`} style={vars(t)}>
             <span class="hf-img">
-              <img src={art(t.art)} alt="" width="200" height="200" loading={i < 3 ? 'eager' : 'lazy'} decoding="async" />
+              <img src={photo(t.slug)} alt="" width="400" height="400" loading={i < 3 ? 'eager' : 'lazy'} decoding="async" />
               {t.id === 'run' && <span class="hf-badge hf-b-up">▲ Best seller</span>}
               {t.id === 'bot' && <span class="hf-badge hf-b-down">Sold out</span>}
               {t.id === 'cap' && <span class="hf-badge hf-b-pair">Bought together</span>}
             </span>
             <span class="hf-meta">
-              <span class="hf-nm">{t.name}</span>
+              <span class="hf-nm">{productName(t.slug)}</span>
               <span class="hf-pr">{t.price}</span>
             </span>
           </div>
@@ -105,21 +110,21 @@ const art = (n: string) => `/products/hero/${n}.svg`;
       </div>
 
       <div class="hf-ci">
-        <span class="hf-cimg" style="--tint:#E6ECF0"><img src={art('runner')} alt="" width="48" height="48" /></span>
-        <span class="hf-cinfo"><b>Trail Runner</b><small>Slate · 42</small></span>
+        <span class="hf-cimg"><img src={photo('fig-candle')} alt="" width="48" height="48" /></span>
+        <span class="hf-cinfo"><b>{LEAD}</b><small>Amber glass · 300g</small></span>
         <span class="hf-cpr">$64</span>
       </div>
       <div class="hf-ci hf-added">
-        <span class="hf-cimg" style="--tint:#E1ECE6"><img src={art('cap')} alt="" width="48" height="48" /></span>
-        <span class="hf-cinfo"><b>Classic Cap</b><small>Pine · One size</small></span>
+        <span class="hf-cimg"><img src={photo('wick-trimmer')} alt="" width="48" height="48" /></span>
+        <span class="hf-cinfo"><b>{PAIR}</b><small>Polished brass</small></span>
         <span class="hf-cpr">$22</span>
       </div>
 
       <div class="hf-offer">
-        <span class="hf-ok">Pairs well with Trail Runner</span>
+        <span class="hf-ok">Pairs well with {LEAD}</span>
         <div class="hf-oc">
-          <span class="hf-cimg" style="--tint:#fff"><img src={art('cap')} alt="" width="48" height="48" /></span>
-          <span class="hf-cinfo"><b>Classic Cap</b><small>$22</small></span>
+          <span class="hf-cimg"><img src={photo('wick-trimmer')} alt="" width="48" height="48" /></span>
+          <span class="hf-cinfo"><b>{PAIR}</b><small>$22</small></span>
           <span class="hf-add">Add</span>
         </div>
       </div>
@@ -210,13 +215,17 @@ const art = (n: string) => `/products/hero/${n}.svg`;
   .hf[data-step="0"] .hf-c0, .hf[data-step="1"] .hf-c1, .hf[data-step="2"] .hf-c2 { opacity:1; transform:none; }
 
   /* ── store window ──────────────────────────────────────────── */
-  .hf-win { --pad:18px; --gap:14px; --meta:40px;
+  /* A store grid: title over price under each photo, and one gap between
+     tiles in both directions (--gap after the price block = --gap between
+     columns), so the rows are not further apart than the columns. */
+  .hf-win { --pad:18px; --gap:16px; --meta:42px;
     --tw:calc((100cqw - 2 * var(--pad) - 2 * var(--gap)) / 3); --th:calc(var(--tw) + var(--meta));
     container-type:inline-size; position:relative; overflow:hidden;
     background:var(--surface); border:1px solid var(--line); border-radius:20px;
     box-shadow:0 1px 2px rgba(30,30,26,.04), 0 30px 60px -30px rgba(30,30,26,.28); }
   .hf-nav { display:flex; align-items:center; gap:18px; padding:13px var(--pad); border-bottom:1px solid var(--line); }
-  .hf-store { font-size:15px; font-weight:800; letter-spacing:-.02em; }
+  /* Saltmoor's wordmark: the serif capitals its product labels carry. */
+  .hf-store { font-family:Georgia,'Times New Roman',serif; font-size:13px; font-weight:400; letter-spacing:.22em; text-transform:uppercase; }
   .hf-links { display:flex; gap:16px; flex:1; font-size:12px; color:var(--muted); }
   .hf-links i { font-style:normal; }
   .hf-bag { position:relative; width:22px; height:22px; color:var(--ink); }
@@ -251,12 +260,12 @@ const art = (n: string) => `/products/hero/${n}.svg`;
   .hf[data-l="raw"] .hf-t { --x:var(--rx); --y:var(--ry); }
   .hf[data-l="sorted"] .hf-t { --x:var(--sx); --y:var(--sy); }
   .hf[data-l="paired"] .hf-t { --x:var(--px); --y:var(--py); }
-  .hf-img { position:relative; height:var(--tw); display:grid; place-items:center; border-radius:14px; background:var(--tint);
+  .hf-img { position:relative; height:var(--tw); display:block; border-radius:14px; overflow:hidden; background:#ececec;
     transition:box-shadow .35s; }
-  .hf-img img { width:86%; height:86%; object-fit:contain; transition:transform .35s var(--ease); }
-  .hf-meta { display:flex; justify-content:space-between; align-items:baseline; gap:8px; padding:9px 2px 0; }
-  .hf-nm { font-size:12.5px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .hf-pr { font-size:12px; color:var(--muted); flex:none; }
+  .hf-img img { display:block; width:100%; height:100%; object-fit:cover; transition:transform .35s var(--ease); }
+  .hf-meta { display:flex; flex-direction:column; gap:2px; padding:8px 2px 0; min-width:0; }
+  .hf-nm { font-size:12.5px; line-height:1.3; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .hf-pr { font-size:12px; line-height:1.3; color:var(--muted); }
   .hf-t.is-out .hf-img img { filter:grayscale(.6); opacity:.55; }
   .hf-t.is-out .hf-meta { opacity:.5; }
   .hf[data-l="raw"] .hf-t.is-out .hf-img img, .hf[data-l="raw"] .hf-t.is-out .hf-meta { filter:none; opacity:1; }
@@ -300,8 +309,8 @@ const art = (n: string) => `/products/hero/${n}.svg`;
   .hf[data-cart="added"] .hf-bar i { width:100%; }
 
   .hf-ci, .hf-oc { display:grid; grid-template-columns:48px 1fr auto; align-items:center; gap:11px; }
-  .hf-cimg { width:48px; height:48px; border-radius:10px; background:var(--tint); display:grid; place-items:center; }
-  .hf-cimg img { width:40px; height:40px; }
+  .hf-cimg { width:48px; height:48px; border-radius:10px; overflow:hidden; background:#ececec; }
+  .hf-cimg img { display:block; width:100%; height:100%; object-fit:cover; }
   .hf-cinfo { display:flex; flex-direction:column; gap:2px; min-width:0; }
   .hf-cinfo b { font-size:13px; font-weight:600; }
   .hf-cinfo small { font-size:11px; color:var(--muted); }
@@ -336,7 +345,7 @@ const art = (n: string) => `/products/hero/${n}.svg`;
   @media (max-width:640px) {
     .hf-ctl { flex-direction:column; align-items:flex-start; gap:10px; }
     .hf-step { padding:6px 11px 6px 6px; font-size:12.5px; }
-    .hf-win { --pad:12px; --gap:10px; --meta:34px; border-radius:16px; }
+    .hf-win { --pad:12px; --gap:10px; --meta:37px; border-radius:16px; }
     .hf-links { display:none; } .hf-nav { justify-content:space-between; }
     .hf-coll { font-size:15px; } .hf-crumb { display:none; }
     .hf-sort { font-size:10.5px; padding:5px 8px; } .hf-sl { display:none; }

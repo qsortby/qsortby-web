@@ -1,0 +1,91 @@
+---
+/**
+ * REVIEWS — merchants' own words, copied from the Shopify App Store.
+ *
+ * Source: https://apps.shopify.com/qsortby/reviews, read 2026-12-11. Both
+ * reviews on the listing that day are here, with their stars, store, country,
+ * date and time using the app exactly as the listing shows them.
+ *
+ * Rules, because a review is a claim made in someone else's name:
+ *   • Text is verbatim. Never shorten, reword or fix a quote; drop the whole
+ *     review instead.
+ *   • Only reviews that are on the App Store listing. Never one written here,
+ *     never a "sample", never a logo the store did not give us.
+ *   • No overall score or review count on the card: both change on the
+ *     listing and this page is static. The link sends people to the live one.
+ */
+import { APP_STORE_URL } from '../../consts';
+
+const REVIEWS_URL = `${APP_STORE_URL}/reviews`;
+const REVIEWS = [
+  {
+    store: 'SARTORO',
+    country: 'United States',
+    date: 'December 10, 2026',
+    using: '11 days using the app',
+    text: [
+      'We use QSortby for both collection sorting and product recommendations. Being able to set a different sorting rule for each collection and then just leave it running has saved us a lot of time.',
+      '“Pair With” is the feature we like most. Our customers often buy shirts, vests or accessories to go with their suits, and the machine learning recommendations take care of that for us, so we don’t have to link related products by hand anymore.',
+      'Nice to have sorting and upsells in one app instead of two. The team has also been quick and helpful whenever we’ve had questions.',
+    ],
+  },
+  {
+    store: 'Dippin’ Daisy’s',
+    country: 'United States',
+    date: 'November 11, 2026',
+    using: '2 months using the app',
+    text: [
+      'We’ve been using this app for our “Pair With” recommendations on product pages, in the cart, and through pop-ups, and it’s been a great addition to our store! It’s easy to use, offers plenty of flexibility, and helps us create a more seamless shopping experience while encouraging customers to discover complementary products. Definitely recommend it for any Shopify store looking to improve cross-selling and upselling!',
+    ],
+  },
+];
+const star = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg>';
+const arrow = '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+---
+<!-- ===================== REVIEWS ===================== -->
+<section class="sec alt hq-reviews">
+  <div class="wrap hq-w">
+    <div class="qr-head rv">
+      <div>
+        <span class="hq-eb"><span class="d"></span>Reviews</span>
+        <h2>What merchants say.</h2>
+      </div>
+      <a href={REVIEWS_URL} class="hq-link" target="_blank" rel="noopener">Read the reviews on the Shopify App Store <Fragment set:html={arrow} /></a>
+    </div>
+
+    <div class="qr-grid">
+      {REVIEWS.map((r) => (
+        <figure class="qr-card rv">
+          <span class="qr-stars" role="img" aria-label="5 out of 5 stars"><Fragment set:html={star.repeat(5)} /></span>
+          <blockquote cite={REVIEWS_URL}>
+            {r.text.map((t) => <p>{t}</p>)}
+          </blockquote>
+          <figcaption>
+            <b>{r.store}</b>
+            <span>{r.country} · {r.using}</span>
+            <span class="src">{r.date} · Shopify App Store</span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .qr-head { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:12px 32px; margin-bottom:32px; }
+  .qr-head h2 { margin-top:14px; font-weight:700; font-size:clamp(2rem,3.6vw,2.8rem); letter-spacing:-.03em; line-height:1.08; color:var(--ink); }
+  .qr-head .hq-link { margin-top:0; }
+
+  .qr-grid { display:grid; gap:16px; }
+  @media (min-width:860px){ .qr-grid { grid-template-columns:1fr 1fr; } }
+  .qr-card { display:flex; flex-direction:column; margin:0; padding:28px; border-radius:24px; background:#fff; border:1px solid var(--line); }
+  .qr-stars { display:flex; gap:3px; }
+  .qr-stars :global(svg) { width:18px; height:18px; fill:var(--green); }
+  .qr-card blockquote { flex:1; margin:16px 0 0; }
+  .qr-card blockquote p { font-size:1.0625rem; line-height:1.6; color:var(--ink); }
+  .qr-card blockquote p + p { margin-top:12px; }
+  .qr-card figcaption { display:flex; flex-direction:column; gap:2px; margin-top:22px; padding-top:18px; border-top:1px solid var(--line); }
+  .qr-card figcaption b { font-size:15px; font-weight:650; color:var(--ink); }
+  .qr-card figcaption span { font-size:13px; color:var(--muted); }
+  @media (max-width:640px){ .qr-head .hq-link { font-size:14px; } .qr-card { padding:22px; } .qr-card blockquote p { font-size:1rem; } }
+</style>

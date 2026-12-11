@@ -19,3 +19,9 @@ design/video/out/
 design/video/audio/
 design/video/music.mp3
 design/video/music.wav
+
+# product photo renders (regenerate: node design/products/generate.mjs)
+design/products/raw/
+
+# design previews: npm run build && python3 design/export-preview.py dist design/preview
+design/preview/

@@ -1,0 +1,35 @@
+---
+/** "If you've said any of these" — six problems, each with the shipped fix. Every answer is an
+ *  UNGATED capability a merchant can verify in the app on the Free plan. */
+interface Props { headStyle?: string }
+const { headStyle = 'margin:4.5rem auto 2.25rem' } = Astro.props;
+---
+<div class="shead ctr rv" style={headStyle}>
+  <h2>If you've said any of these, you're in the right place.</h2>
+</div>
+<ul class="said rv">
+  <li>
+    <p class="said-q">Sold-out products keep hogging the front row.</p>
+    <p class="said-a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Dropped within minutes, and back the moment it's restocked.</span></p>
+  </li>
+  <li>
+    <p class="said-q">Our new drops get buried before they have a chance.</p>
+    <p class="said-a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>How new a product is counts too, so a launch can actually rise.</span></p>
+  </li>
+  <li>
+    <p class="said-q">Every visitor sees the exact same order.</p>
+    <p class="said-a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>A feed built from what this visit is doing. No login needed.</span></p>
+  </li>
+  <li>
+    <p class="said-q">I reordered a collection and have no idea if it helped.</p>
+    <p class="said-a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Every order it publishes is kept as a version, with what it earned. Restore any of them.</span></p>
+  </li>
+  <li>
+    <p class="said-q">Past a few hundred products, I can't merchandise by hand.</p>
+    <p class="said-a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Set the rule once. Every collection, and every new product, follows it.</span></p>
+  </li>
+  <li>
+    <p class="said-q">Nobody can tell me why a product ranks where it does.</p>
+    <p class="said-a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>The rule behind every position, in plain language, yours to change.</span></p>
+  </li>
+</ul>

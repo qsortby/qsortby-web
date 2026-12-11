@@ -14,6 +14,7 @@
  * `.uh-*` — this page never renders any of those components, so their
  * classes don't exist here. See the astro-style-scoping memory.
  */
+import { photo, productName } from '../catalog';
 const RULES = [
   { n: '01', name: 'Cart abandoner (24h)', target: 'Restock urgency', status: 'skip' },
   { n: '02', name: 'Returning VIP', target: 'Best sellers first', status: 'match' },
@@ -21,10 +22,11 @@ const RULES = [
 ];
 const STATUS_LABEL = { skip: 'Skipped', match: 'Match', idle: 'Not reached' };
 
+// Saltmoor products (src/catalog.ts).
 const PRODUCTS = [
-  { name: 'Trail Runner', price: '$64', img: '/products/sneaker.svg' },
-  { name: 'Classic Cap', price: '$32', img: '/products/cap.svg' },
-  { name: 'Steel Bottle', price: '$18', img: '/products/bottle.svg' },
+  { name: productName('fig-candle'), price: '$64', img: photo('fig-candle') },
+  { name: productName('refill-pack'), price: '$32', img: photo('refill-pack') },
+  { name: productName('diffuser-refill'), price: '$18', img: photo('diffuser-refill') },
 ];
 ---
 <div class="fx-stage" aria-hidden="true">

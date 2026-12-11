@@ -1,0 +1,38 @@
+---
+import CardViz from '../CardViz.astro';
+---
+<!-- ===================== LEARNS FROM YOUR SHOPPERS =====================
+     Status words match /features/intent-ai: Live / Testing. The learned
+     per-intent picks are held in TESTING and NOT used to rank — do not move
+     that card to "live" until the app serves it by default. -->
+<section class="sec mintband">
+  <div class="wrap hq-w">
+    <div class="shead ctr shead-lg rv" style="margin-bottom:2.5rem">
+      <span class="eyebrow"><span class="dot"></span>Learns from your shoppers</span>
+      <h2>Upsells that learn from your store — and have to prove it first.</h2>
+      <p class="lead-c">No bundle list to maintain. QSortby reads what your shoppers actually view, add and buy together, keeps those offers current as behavior changes, and holds anything it learns in testing until it beats what you already have.</p>
+    </div>
+
+    <div class="bento rv">
+      <div class="b">
+        <span class="kicker">Live</span>
+        <CardViz kind="pairs" />
+        <h3>Bought, added and viewed together</h3>
+        <p>Every night QSortby rebuilds which products your customers buy, add and view together from your own orders, cart adds and product views. A bought-together pair has to show up in more than one order to count, so one unusual basket never becomes a recommendation.</p>
+      </div>
+      <div class="b">
+        <span class="kicker">Live</span>
+        <CardViz kind="goeswith" />
+        <h3>Goes-with that keeps up with your orders</h3>
+        <p>A goes-with rule can follow your live purchases: a partner keeps its place for at least a week, and is swapped only when a challenger is clearly ahead of it, so your product pages are not reshuffled by one busy weekend. A partner that stops being sellable is replaced without waiting.</p>
+      </div>
+      <div class="b">
+        <span class="kicker">Testing</span>
+        <CardViz kind="proof" />
+        <h3>Learning that has to beat your best sellers</h3>
+        <p>For each reason a visit comes — a gift, a replacement, a treat — QSortby learns which products those shoppers go on to buy. Those picks stay in testing, measured against your own best sellers on visits they never learned from, and are shown to you in the Intent tab as <b>Ready</b> only once they clearly win, three nights in a row. Nothing learned ranks your storefront without you.</p>
+      </div>
+    </div>
+    <p class="rv" style="margin-top:1.5rem;text-align:center;font-size:var(--fs-caption);color:var(--muted)"><a href="/features/upsell-blocks">How Upsell AI works →</a> &nbsp;·&nbsp; <a href="/features/intent-ai">How Intent AI learns →</a></p>
+  </div>
+</section>

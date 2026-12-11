@@ -2,50 +2,53 @@
 /**
  * Small animated vignettes that sit at the top of the text cards on the home
  * page ("If you've said any of these…" and "Upsells that learn…"). Each one
- * shows the problem or mechanism the card describes, in flat UI pieces — no
- * product renders, so they read as interface, not illustration.
+ * shows the problem or mechanism the card describes, in flat UI pieces with
+ * small product photos, so they read as interface, not illustration.
  *
  * Motion starts when the card's `.rv` wrapper gets `.in` (public/assets/app.js)
  * and loops with long holds. Transform/opacity/left/top/width only; with
  * reduced motion every vignette shows its end state, still.
  *
- * Catalog is the same fictional home-fragrance store as the intro video.
+ * Catalog: Saltmoor, the site's fictional home-fragrance store (src/catalog.ts).
  */
+import { photo, productName, type Slug } from '../catalog';
 interface Props { kind: 'sold' | 'new' | 'visitors' | 'ab' | 'scale' | 'why' | 'pairs' | 'goeswith' | 'proof' }
 const { kind } = Astro.props;
+// Saltmoor products (src/catalog.ts), each with its photo.
+const pick = (s: Slug) => ({ n: productName(s), src: photo(s) });
 const P = {
-  vanilla: { n: 'Vanilla Oak Candle', c: '#F3E3C3' },
-  cedar:   { n: 'Cedar & Sage Diffuser', c: '#D9E8D5' },
-  linen:   { n: 'Linen Breeze Candle', c: '#DFE7F3' },
-  fig:     { n: 'Wild Fig Room Spray', c: '#EBDCE8' },
-  amber:   { n: 'Amber Musk Refill', c: '#F1DDC8' },
-  wick:    { n: 'Wick Trimmer', c: '#E4E4E1' },
+  vanilla: pick('fig-candle'),
+  cedar:   pick('reed-diffuser'),
+  linen:   pick('room-spray'),
+  fig:     pick('rose-gift-set'),
+  amber:   pick('diffuser-refill'),
+  wick:    pick('wick-trimmer'),
 };
 const grid = Array.from({ length: 40 }, (_, i) => ['#F3E3C3', '#D9E8D5', '#DFE7F3', '#EBDCE8', '#F1DDC8'][(i * 7 + (i >> 2)) % 5]);
 ---
 <div class={`cv cv-${kind}`} aria-hidden="true">
   {kind === 'sold' && (<>
-    <div class="cv-t s0 out"><span class="cv-sw" style="background:#E9E9E7"></span><b>Sold out</b><i></i></div>
-    <div class="cv-t s1"><span class="cv-sw" style={`background:${P.vanilla.c}`}></span><i></i><i class="sh"></i></div>
-    <div class="cv-t s2"><span class="cv-sw" style={`background:${P.cedar.c}`}></span><i></i><i class="sh"></i></div>
-    <div class="cv-t s3"><span class="cv-sw" style={`background:${P.linen.c}`}></span><i></i><i class="sh"></i></div>
+    <div class="cv-t s0 out"><img class="cv-sw" src={P.amber.src} alt="" loading="lazy" decoding="async" /><b>Sold out</b><i></i></div>
+    <div class="cv-t s1"><img class="cv-sw" src={P.vanilla.src} alt="" loading="lazy" decoding="async" /><i></i><i class="sh"></i></div>
+    <div class="cv-t s2"><img class="cv-sw" src={P.cedar.src} alt="" loading="lazy" decoding="async" /><i></i><i class="sh"></i></div>
+    <div class="cv-t s3"><img class="cv-sw" src={P.linen.src} alt="" loading="lazy" decoding="async" /><i></i><i class="sh"></i></div>
   </>)}
 
   {kind === 'new' && (<>
     {[P.vanilla, P.cedar, P.linen].map((p, i) => (
-      <div class={`cv-r r${i}`}><span class="cv-dot" style={`background:${p.c}`}></span><span class="cv-n">{p.n}</span></div>
+      <div class={`cv-r r${i}`}><img class="cv-dot" src={p.src} alt="" loading="lazy" decoding="async" /><span class="cv-n">{p.n}</span></div>
     ))}
-    <div class="cv-r r3 new"><span class="cv-dot" style={`background:${P.fig.c}`}></span><span class="cv-n">{P.fig.n}</span><em>New</em></div>
+    <div class="cv-r r3 new"><img class="cv-dot" src={P.fig.src} alt="" loading="lazy" decoding="async" /><span class="cv-n">{P.fig.n}</span><em>New</em></div>
   </>)}
 
   {kind === 'visitors' && (<>
     <div class="cv-col c0"><span class="cv-lb">Everyone</span>
-      {[P.vanilla, P.cedar, P.linen].map((p, i) => <span class={`cv-mini m${i}`} style={`background:${p.c}`}></span>)}
+      {[P.vanilla, P.cedar, P.linen].map((p, i) => <img class={`cv-mini m${i}`} src={p.src} alt="" loading="lazy" decoding="async" />)}
     </div>
     <div class="cv-col c1"><span class="cv-lb">Buying a gift</span>
-      <span class="cv-mini m0 g" style={`background:${P.vanilla.c}`}></span>
-      <span class="cv-mini m1 g" style={`background:${P.cedar.c}`}></span>
-      <span class="cv-mini m2 g hi" style={`background:${P.fig.c}`}></span>
+      <img class="cv-mini m0 g" src={P.vanilla.src} alt="" loading="lazy" decoding="async" />
+      <img class="cv-mini m1 g" src={P.cedar.src} alt="" loading="lazy" decoding="async" />
+      <img class="cv-mini m2 g hi" src={P.fig.src} alt="" loading="lazy" decoding="async" />
     </div>
   </>)}
 
@@ -61,7 +64,7 @@ const grid = Array.from({ length: 40 }, (_, i) => ['#F3E3C3', '#D9E8D5', '#DFE7F
   </>)}
 
   {kind === 'why' && (<>
-    <div class="cv-t solo"><span class="cv-sw" style={`background:${P.vanilla.c}`}></span><b>#1</b><i></i></div>
+    <div class="cv-t solo"><img class="cv-sw" src={P.vanilla.src} alt="" loading="lazy" decoding="async" /><b>#1</b><i></i></div>
     <div class="cv-ws">
       {[['Sales', 42], ['Conversion', 28], ['In stock', 18], ['New', 12]].map(([k, v], i) => (
         <div class={`w w${i}`}><span>{k}</span><span class="cv-track"><span class="cv-fill" style={`--w:${Number(v) * 2}%`}></span></span><b>{v}%</b></div>
@@ -70,19 +73,19 @@ const grid = Array.from({ length: 40 }, (_, i) => ['#F3E3C3', '#D9E8D5', '#DFE7F
   </>)}
 
   {kind === 'pairs' && (<>
-    <div class="cv-p p0"><span class="cv-sw" style={`background:${P.vanilla.c}`}></span><span class="cv-n">{P.vanilla.n}</span></div>
+    <div class="cv-p p0"><img class="cv-sw" src={P.vanilla.src} alt="" loading="lazy" decoding="async" /><span class="cv-n">{P.vanilla.n}</span></div>
     <span class="cv-link"><span></span></span>
     <span class="cv-plus">+</span>
-    <div class="cv-p p1"><span class="cv-sw" style={`background:${P.wick.c}`}></span><span class="cv-n">{P.wick.n}</span></div>
+    <div class="cv-p p1"><img class="cv-sw" src={P.wick.src} alt="" loading="lazy" decoding="async" /><span class="cv-n">{P.wick.n}</span></div>
     <em class="cv-chip">Bought together in 14 orders</em>
   </>)}
 
   {kind === 'goeswith' && (<>
-    <div class="cv-p p0"><span class="cv-sw" style={`background:${P.vanilla.c}`}></span><span class="cv-n">{P.vanilla.n}</span></div>
+    <div class="cv-p p0"><img class="cv-sw" src={P.vanilla.src} alt="" loading="lazy" decoding="async" /><span class="cv-n">{P.vanilla.n}</span></div>
     <span class="cv-arrow">goes with</span>
     <div class="cv-slot">
-      <div class="cv-p p1 old"><span class="cv-sw" style={`background:${P.cedar.c}`}></span><span class="cv-n">{P.cedar.n}</span></div>
-      <div class="cv-p p1 chal"><span class="cv-sw" style={`background:${P.linen.c}`}></span><span class="cv-n">{P.linen.n}</span></div>
+      <div class="cv-p p1 old"><img class="cv-sw" src={P.cedar.src} alt="" loading="lazy" decoding="async" /><span class="cv-n">{P.cedar.n}</span></div>
+      <div class="cv-p p1 chal"><img class="cv-sw" src={P.linen.src} alt="" loading="lazy" decoding="async" /><span class="cv-n">{P.linen.n}</span></div>
     </div>
     <div class="cv-lead"><span class="cv-k">Held at least</span><span class="cv-track"><span class="cv-fill"></span></span><span class="cv-k">7 days</span></div>
   </>)}
@@ -101,7 +104,7 @@ const grid = Array.from({ length: 40 }, (_, i) => ['#F3E3C3', '#D9E8D5', '#DFE7F
   .cv { position:relative; height:108px; margin:-4px 0 18px; border-radius:14px; overflow:hidden;
     background:linear-gradient(180deg,#F8FAF9,#F2F5F3); border:1px solid var(--line); font-size:10px; color:var(--ink-2); }
   .cv b, .cv em { font-style:normal; }
-  .cv-sw { display:block; border-radius:6px; }
+  .cv-sw, .cv-dot, .cv-mini { display:block; border-radius:6px; object-fit:cover; background:#ececec; }
   .cv-chip { position:absolute; right:8px; bottom:8px; padding:3px 9px; border-radius:999px; background:#fff; border:1px solid var(--green-line);
     color:var(--green-ink); font-weight:600; font-size:10px; }
   .cv-track { position:relative; display:block; height:6px; border-radius:99px; background:#E6EAE8; overflow:hidden; }
@@ -131,7 +134,7 @@ const grid = Array.from({ length: 40 }, (_, i) => ['#F3E3C3', '#D9E8D5', '#DFE7F
   /* 2 · a new product climbs from the bottom */
   .cv-r { position:absolute; left:12px; right:12px; height:20px; display:flex; align-items:center; gap:8px; padding:0 8px;
     border-radius:8px; background:#fff; border:1px solid var(--line); }
-  .cv-r .cv-dot { width:12px; height:12px; border-radius:4px; flex:none; }
+  .cv-r .cv-dot { width:18px; height:18px; border-radius:5px; flex:none; }
   .cv-r .cv-n { flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:var(--ink); font-weight:500; }
   .cv-r em { padding:1px 7px; border-radius:99px; background:var(--green-soft); color:var(--green-ink); font-weight:700; font-size:9px; }
   .cv-r.new { border-color:var(--green-line); }
