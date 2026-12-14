@@ -1,4 +1,5 @@
 ---
+import { photo, productName } from '../catalog';
 /**
  * UPSELL HERO ILLUSTRATION — /features/upsell-blocks.
  *
@@ -52,14 +53,14 @@ const liveCount = TOUCHPOINTS.filter((t) => t.on).length;
       <div class="uh-chrome"><i></i><i></i><i></i><span>your-store.com/cart</span></div>
       <div class="uh-head"><span>Your cart</span><span class="uh-count">2 items</span></div>
       <div class="uh-row">
-        <span class="gthumb"><img src="/products/sneaker.svg" alt="" loading="eager" decoding="async" /></span>
-        <span class="uh-name">Trail Runner</span>
+        <span class="gthumb"><img src={photo('fig-candle')} alt="" loading="eager" decoding="async" /></span>
+        <span class="uh-name">{productName('fig-candle')}</span>
         <span class="uh-price">$64</span>
       </div>
       <span class="uh-label">Recommended for you</span>
       <div class="uh-row up">
-        <span class="gthumb"><img src="/products/bottle.svg" alt="" loading="lazy" decoding="async" /></span>
-        <span class="uh-name">Steel Bottle</span>
+        <span class="gthumb"><img src={photo('diffuser-refill')} alt="" loading="lazy" decoding="async" /></span>
+        <span class="uh-name">{productName('diffuser-refill')}</span>
         <span class="uh-price">$18</span>
         <span class="uh-add">Add</span>
         <span class="uh-pip">Added</span>

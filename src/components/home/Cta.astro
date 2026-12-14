@@ -1,0 +1,18 @@
+---
+import BookDemo from '../BookDemo.astro';
+import { APP_STORE_URL } from '../../consts';
+const arrow = '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+---
+<!-- ===================== FINAL CTA ===================== -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap hq-w">
+    <div class="cta rv">
+      <h2>Let your storefront optimize itself — and <em>prove it did.</em></h2>
+      <p>Install free, run it on one collection, and read the attributed revenue in your own dashboard.</p>
+      <div class="hero-cta" style="justify-content:center">
+        <a href={APP_STORE_URL} class="btn btn-accent btn-lg">Install free <Fragment set:html={arrow} /></a>
+        <BookDemo class="btn btn-ghost btn-lg">Book a demo</BookDemo>
+      </div>
+    </div>
+  </div>
+</section>

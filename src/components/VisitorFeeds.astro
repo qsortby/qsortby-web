@@ -1,4 +1,5 @@
 ---
+import { photo, productName, type Slug } from '../catalog';
 // Lead-card visual: the SAME four products, ranked two different ways at the
 // same moment — one feed per behavior segment, not per identity.
 //
@@ -10,24 +11,19 @@
 // HERO is the product that moves furthest between the two orders — it carries
 // the accent in both columns plus a rank-delta badge, so the eye links them
 // without needing a drawn connector across the grid.
-const CATALOG = {
-  tee:        'Everyday Tee',
-  sneaker:    'Trail Runner',
-  headphones: 'Studio Headphones',
-  watch:      'Field Watch',
-};
+// Saltmoor products (src/catalog.ts).
 // Labels are the app's default visitor types. The second visitor has the
-// Field Watch in their cart, and the Cart abandoner formula leads with
+// Noir Eau de Parfum in their cart, and the Cart abandoner formula leads with
 // Cart history, which is why it moves to the front.
-const NEW_VISITOR = ['tee', 'sneaker', 'headphones', 'watch'];
-const VIP         = ['watch', 'headphones', 'tee', 'sneaker'];
-const HERO = 'watch';
+const NEW_VISITOR: Slug[] = ['room-spray', 'fig-candle', 'aroma-diffuser', 'perfume-noir'];
+const VIP: Slug[]         = ['perfume-noir', 'aroma-diffuser', 'room-spray', 'fig-candle'];
+const HERO: Slug = 'perfume-noir';
 
 const feeds = [
   { label: 'New visitor', order: NEW_VISITOR, accent: false },
   { label: 'Cart abandoner', order: VIP,     accent: true  },
 ];
-const rankIn = (order: string[], slug: string) => order.indexOf(slug) + 1;
+const rankIn = (order: Slug[], slug: Slug) => order.indexOf(slug) + 1;
 ---
 <div class="pfeeds" aria-hidden="true">
   {feeds.map((feed) => (
@@ -36,8 +32,8 @@ const rankIn = (order: string[], slug: string) => order.indexOf(slug) + 1;
       {feed.order.map((slug, i) => (
         <div class={slug === HERO ? 'pf-row on' : 'pf-row'}>
           <span class="pf-r">{i + 1}</span>
-          <span class="gthumb"><img src={`/products/${slug}.svg`} alt="" loading="lazy" decoding="async" /></span>
-          <span class="pf-n">{CATALOG[slug as keyof typeof CATALOG]}</span>
+          <span class="gthumb"><img src={photo(slug)} alt="" loading="lazy" decoding="async" /></span>
+          <span class="pf-n">{productName(slug)}</span>
           {slug === HERO && feed.accent && (
             <span class="pf-move">▲{rankIn(NEW_VISITOR, HERO) - rankIn(VIP, HERO)}</span>
           )}

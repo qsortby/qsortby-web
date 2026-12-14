@@ -1,0 +1,54 @@
+/* Homepage design tokens. Imported by the homepage only, so nothing here
+   reaches other pages. */
+  /* Narrower than .wrap's 1480px: a store-site measure, not a dashboard's.
+     Every section of this page's <main> uses it, the shared components
+     (IntroVideo, IntentTeaser) included, so all their edges line up. The
+     header and footer keep the site-wide width, the same on every page. */
+  .hq-w, main .wrap { max-width:1240px; }
+  .hq-eb { display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:700; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--green-ink); }
+  .hq-eb .d { width:6px; height:6px; border-radius:50%; background:var(--green); }
+  .hq-accent { color:var(--green-ink); }
+  .hq-link { display:inline-flex; align-items:center; gap:6px; margin-top:1.4rem; font-weight:650; color:var(--green-ink); }
+  .hq-link svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2; transition:transform .2s; }
+  .hq-link:hover svg { transform:translateX(3px); }
+
+/* ── The app's palette, on this page only ─────────────────────────────
+   Values from the app's own tokens (qsortby: apps/shopify/app/styles/
+   tokens.css — --qs-accent, --qs-accent-ink, --qs-accent-soft,
+   --qs-accent-line, --qs-mint, --qs-ink, --qs-line, --qs-srf2), so the page
+   shows the green a merchant sees inside QSortby. Set on <main>, so the
+   header, the footer and the logo (#00A36B) keep the site-wide values, and
+   every other page is unchanged. One neutral band (#f4f7f5) and one green
+   wash; nothing else tints a section. */
+main {
+  --green:#0f7a54; --green-ink:#0b5b3e; --green-bright:#45c894;
+  --green-soft:#e2f1ea; --green-line:#b4dcc8;
+  --mint:#eef6f2; --mint-2:#d3eadf;
+  --accent:#0b5b3e; --accent-soft:#e2f1ea;
+  --ink:#17231e; --ink-2:#4e5b55; --muted:#65716b;
+  --line:#e0e6e2; --line-2:#c2ccc6;
+  --bg-2:#f6f8f6; --paper:#f6f8f6;
+  --paper-band:#f4f7f5; --paper-band-line:#e3e9e5;
+  --mint-band:#f4f7f5; --mint-band-line:#e3e9e5;
+}
+
+/* Hard-coded greens elsewhere that a token cannot reach. */
+main .cta { background:
+  radial-gradient(60% 90% at 85% 15%, rgba(69,200,148,.32), transparent 70%),
+  linear-gradient(150deg,#0f7a54 0%,#0b5b3e 60%,#083f2b 100%); }
+main .cta .eyebrow, main .cta .eyebrow .dot { color:#d3eadf; }
+main .cta .eyebrow .dot { background:#d3eadf; }
+main .cta h2 em { color:#bfe6d3; }
+main .cta .btn-accent { color:#0b5b3e; }
+main .cta .btn-accent:hover { background:#eef6f2; }
+main .hf .hf-link { box-shadow:0 0 0 4px var(--surface), 0 6px 14px -6px rgba(15,122,84,.6); }
+main .vplay .vbig { box-shadow:0 18px 40px -14px rgba(11,91,62,.7), 0 0 0 10px rgba(15,122,84,.16) !important; }
+main .vplay .vbig::after { border-color:rgba(15,122,84,.45) !important; }
+main .vplay:hover .vbig, main .vplay:focus-visible .vbig { box-shadow:0 20px 44px -14px rgba(11,91,62,.8), 0 0 0 14px rgba(15,122,84,.2) !important; }
+
+/* One eyebrow on this page. The shared sections (Learns, IntentTeaser) use
+   the site-wide .eyebrow, grey mono with a black dot; this page's own
+   sections use .hq-eb. Same look for both here. */
+main .eyebrow { font-family:inherit; font-size:12px; font-weight:700; letter-spacing:.08em; color:var(--green-ink); }
+main .eyebrow .dot { width:6px; height:6px; background:var(--green); }

@@ -13,6 +13,7 @@
  * astro-style-scoping note this mistake produced once already.
  */
 import VisitorFeeds from './VisitorFeeds.astro';
+import { photo } from '../catalog';
 ---
 <div class="split-list">
   <!-- 1 — build & sort themselves -->
@@ -23,7 +24,7 @@ import VisitorFeeds from './VisitorFeeds.astro';
     </div>
     <div class="mf-viz">
       <div class="mf-panel">
-        <span class="mf-label">Collection &middot; Summer Essentials</span>
+        <span class="mf-label">Collection &middot; Candles</span>
         <div class="mf-rule"><span>Ranking rule</span><b>Best selling</b></div>
         <div class="mf-sched">
           <span class="mf-chip on">Rolling &middot; 24h</span>
@@ -39,7 +40,7 @@ import VisitorFeeds from './VisitorFeeds.astro';
   <div class="split split-rev rv">
     <div class="mf-copy">
       <h2>Sort by more than &ldquo;Best selling&rdquo;</h2>
-      <p class="lead">One fixed order works until it doesn't. Each collection ranks on the signal that actually drives it, and there are sixteen to choose from: best selling, top revenue, most profitable, customer favorites, trending, rising, selling fast, best converting, most added to cart, most clicked, most impressions, highest CTR, longest dwell, top rated (from your review app), newest arrivals, or a per-visitor rule of your own. No collection is forced through another's lens.</p>
+      <p class="lead">One fixed order works until it doesn't. Each collection ranks on the signal that actually drives it, and there are sixteen to choose from: best selling, top revenue, most profitable, customer favorites, trending, trending now, selling fast, best converting, most added to cart, most clicked, most impressions, highest CTR, longest dwell, top rated (from your review app), newest, or a per-visitor rule of your own. No collection is forced through another's lens.</p>
     </div>
     <div class="mf-viz">
       <div class="mf-panel">
@@ -58,16 +59,16 @@ import VisitorFeeds from './VisitorFeeds.astro';
   <div class="split rv">
     <div class="mf-copy">
       <h2>Group related products to guide discovery</h2>
-      <p class="lead">Pairing rules keep the products you want shown together, by vendor, type, or tag, actually together, holding their spot through every re-sort so shoppers see the full look, not scattered pieces they have to hunt for.</p>
+      <p class="lead">Pairing rules keep the products you want shown together, by vendor, type, or tag, actually together, holding their spot through every re-sort so shoppers see the full set, not scattered pieces they have to hunt for.</p>
     </div>
     <div class="mf-viz">
       <div class="mf-panel">
-        <span class="mf-label">Grouped &middot; Outerwear</span>
+        <span class="mf-label">Grouped &middot; Candle care</span>
         <div class="mf-groupbox">
-          <span class="gthumb mf-gt"><img src="/products/tee.svg" alt="" loading="lazy" decoding="async" /></span>
-          <span class="gthumb mf-gt"><img src="/products/sneaker.svg" alt="" loading="lazy" decoding="async" /></span>
-          <span class="gthumb mf-gt"><img src="/products/cap.svg" alt="" loading="lazy" decoding="async" /></span>
-          <span class="gthumb mf-gt"><img src="/products/tote.svg" alt="" loading="lazy" decoding="async" /></span>
+          <span class="gthumb mf-gt"><img src={photo('fig-candle')} alt="" loading="lazy" decoding="async" /></span>
+          <span class="gthumb mf-gt"><img src={photo('wick-trimmer')} alt="" loading="lazy" decoding="async" /></span>
+          <span class="gthumb mf-gt"><img src={photo('candle-snuffer')} alt="" loading="lazy" decoding="async" /></span>
+          <span class="gthumb mf-gt"><img src={photo('care-kit')} alt="" loading="lazy" decoding="async" /></span>
         </div>
         <div class="mf-run"><i></i>Held together through every re-sort</div>
       </div>
@@ -97,19 +98,19 @@ import VisitorFeeds from './VisitorFeeds.astro';
   <div class="split rv">
     <div class="mf-copy">
       <h2>Prove it worked</h2>
-      <p class="lead">Every new order goes live as an A/B test against the one before it, revenue attributed, significance called. Whether it worked is something you check, not something you assume.</p>
+      <p class="lead">Every order QSortby publishes is kept as a version — what produced it, what it earned in influenced revenue, and a one-click restore. For a true shopper split, run an A/B test on the Best Sellers or For You block: half your shoppers on each arm, revenue attributed, significance called. Whether it worked is something you check, not something you assume.</p>
     </div>
     <div class="mf-viz">
       <div class="ab-panel mf-ab">
         <div class="ab-exp" aria-hidden="true">
           <div class="ab-col">
-            <span class="ab-hd">A &middot; Previous order</span>
+            <span class="ab-hd">A &middot; Best Sellers, 30 days</span>
             <span class="ab-bar b1"></span><span class="ab-bar b2"></span><span class="ab-bar b3"></span>
             <span class="ab-cvr">CVR 1.9%</span>
           </div>
           <div class="ab-vs">vs</div>
           <div class="ab-col ab-b">
-            <span class="ab-hd">B &middot; New order</span>
+            <span class="ab-hd">B &middot; Best Sellers, 7 days</span>
             <span class="ab-bar b1 win"></span><span class="ab-bar b2"></span><span class="ab-bar b3"></span>
             <span class="ab-cvr ab-up">CVR 2.6% <em>&#9650;</em></span>
           </div>
