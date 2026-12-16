@@ -23,7 +23,7 @@
      Render: 1600×900 CSS px at device scale 1.2, i.e. 1920×1080 (the
      background's own width, so it stays sharp on a retina screen, where the
      player is about 1800 px wide), then `cwebp -q 86` →
-     public/video/qsortby-intro-poster.webp (~115 KB). Open this file from
+     public/video/qsortby-intro-poster.webp (~140 KB). Open this file from
      design/ so the ../public paths resolve. -->
 <meta charset="utf-8">
 <style>
@@ -44,7 +44,8 @@ body{
   background:#efe9e0 url('../public/photos/poster-shop.webp') center / cover no-repeat;
 }
 /* The background is a sharp, wide shop photo made for this poster
-   (design/products/products.json → scenes → poster-shop, 1920×1088). No white
+   (design/products/products.json → scenes → poster-shop, 1920×1088, sharpened
+   after generation; the steps are in that entry's "finish"). No white
    wash over it: the cards carry their own shadow. Only a light shade at the
    bottom, under the player's control bar. */
 body::before{

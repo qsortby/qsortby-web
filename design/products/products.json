@@ -194,6 +194,7 @@
       "h": 1088,
       "seed": 51,
       "webpWidth": 1920,
+      "finish": "raw/scenes/poster-shop.png is the seed-51 render sharpened on luminance with sharp (sharpen sigma 1, m1 0.5, m2 2.5) and +5% contrast (linear 1.05, -6.4). Regenerating from the prompt alone gives a softer image: repeat that step before --webp.",
       "prompt": "Photorealistic editorial interior and product photograph for a premium brand website, full-frame camera, 24mm lens at f/8, deep depth of field, everything in crisp sharp focus, high detail, soft warm natural window light, calm muted palette of cream, light oak, amber glass and sage green, no people, no hands. A wide straight-on view of the back wall inside a small boutique home fragrance shop: long light oak wall shelves running across the whole width, neatly merchandised with amber glass candles of several sizes, white ceramic reed diffusers, frosted room spray bottles, faceted perfume bottles, stacked silver travel candle tins and cream gift boxes tied with sage green ribbon, a little dried eucalyptus, a light oak counter along the bottom of the frame, warm cream painted wall, tidy and evenly lit. Every product label is a small plain cream label printed with only the single word SALTMOOR in thin black serif capital letters, spelled exactly S-A-L-T-M-O-O-R, and no other text anywhere in the picture."
     }
   ]
