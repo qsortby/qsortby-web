@@ -11,8 +11,8 @@
  *
  * Without JS the play button is a plain link to the video on YouTube.
  *
- * Poster: public/video/qsortby-intro-poster.jpg, rendered from
- * design/video-poster.html (1600×900). It shows Saltmoor, the site's demo
+ * Poster: public/video/qsortby-intro-poster.webp, rendered from
+ * design/video-poster.html (1920×1080). It shows Saltmoor, the site's demo
  * store, with real product photos and the hero's prices, and keeps the centre
  * clear for the play button. It is our own image, not the YouTube thumbnail,
  * so changing the video does not change it.
@@ -46,7 +46,7 @@ const embedUrl = `https://www.youtube-nocookie.com/embed/${INTRO_VIDEO_ID}?autop
     </div>
 
     <div class="vplayer rv" id="introVideo" data-embed={embedUrl}>
-      <img src="/video/qsortby-intro-poster.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async" />
+      <img src="/video/qsortby-intro-poster.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async" />
       <a class="vplay" href={watchUrl} target="_blank" rel="noopener" aria-label="Play the QSortby introduction">
         {/* Reads as a player at a glance: a big play button in the open
             middle of the thumbnail, and a control bar along the bottom edge
