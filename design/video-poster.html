@@ -1,9 +1,10 @@
-<!-- SOURCE OF public/video/qsortby-intro-poster.jpg — the intro video's poster.
+<!-- SOURCE OF public/video/qsortby-intro-poster.webp — the intro video's poster.
 
      The video is click-to-play (components/IntroVideo.astro), so for most
      visitors this still IS the video block.
 
-     It shows Saltmoor, the site's demo store (src/catalog.ts), with the same
+     It shows Saltmoor, the site's demo store (src/catalog.ts), in front of a
+     photo of the shop's shelves (public/photos/poster-shop.webp), with the same
      product thread and prices as the home hero (components/HeroFlow.astro):
      Fig & Cedar Candle leads, Brass Wick Trimmer is its goes-with partner, the
      cart offers that trimmer, and $64 against an $80 free-shipping line is
@@ -19,8 +20,11 @@
 
      CAVEAT: the video itself still plays the earlier apparel-store material.
 
-     Render: 1600×900, JPEG q85 → public/video/qsortby-intro-poster.jpg
-     (open this file from design/ so the ../public paths resolve). -->
+     Render: 1600×900 CSS px at device scale 1.2, i.e. 1920×1080 (the
+     background's own width, so it stays sharp on a retina screen, where the
+     player is about 1800 px wide), then `cwebp -q 86` →
+     public/video/qsortby-intro-poster.webp (~115 KB). Open this file from
+     design/ so the ../public paths resolve. -->
 <meta charset="utf-8">
 <style>
 @font-face{font-family:'Be Vietnam Pro';font-weight:400;src:url('../public/fonts/bevietnam-400.woff2') format('woff2');}
@@ -37,15 +41,15 @@
 html,body{width:1600px;height:900px;overflow:hidden}
 body{
   position:relative; font-family:'Be Vietnam Pro',system-ui,sans-serif; color:var(--ink);
-  background:#efe9e0 url('../public/photos/store-shelf.webp') center 40% / cover no-repeat;
+  background:#efe9e0 url('../public/photos/poster-shop.webp') center / cover no-repeat;
 }
-/* Soft light wash so the white cards sit on the photo instead of fighting it,
-   lighter in the middle where the play button goes. */
+/* The background is a sharp, wide shop photo made for this poster
+   (design/products/products.json → scenes → poster-shop, 1920×1088). No white
+   wash over it: the cards carry their own shadow. Only a light shade at the
+   bottom, under the player's control bar. */
 body::before{
   content:""; position:absolute; inset:0;
-  background:
-    linear-gradient(90deg, rgba(250,248,244,.62) 0%, rgba(250,248,244,.10) 42%, rgba(250,248,244,.10) 58%, rgba(250,248,244,.62) 100%),
-    linear-gradient(180deg, rgba(250,248,244,.10) 0%, rgba(250,248,244,0) 60%, rgba(20,18,14,.18) 100%);
+  background:linear-gradient(180deg, rgba(20,16,10,0) 55%, rgba(20,16,10,.22) 100%);
 }
 
 .card{

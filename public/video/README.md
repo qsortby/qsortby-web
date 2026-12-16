@@ -6,10 +6,10 @@ https://www.youtube.com/watch?v=9XvEiozgzcY (1:58, 2026-11-08 cut — source in 
 - The video ID lives in `src/consts.ts` → `INTRO_VIDEO_ID`.
 - `src/components/IntroVideo.astro` shows a poster with a play button and only
   loads the YouTube player (from youtube-nocookie.com) when someone presses play.
-- Poster: `qsortby-intro-poster.jpg`, rendered from `design/video-poster.html`
-  (1600×900, JPEG q85). It shows Saltmoor, the demo store, with real product
-  photos. Open that file from `design/` in a browser and screenshot it at
-  1600×900 to re-render.
+- Poster: `qsortby-intro-poster.webp`, rendered from `design/video-poster.html`
+  (1920×1080, WebP q86). It shows Saltmoor, the demo store, with real product
+  photos in front of the shop's shelves. The render steps are in that file's
+  header comment.
 - `qsortby-intro-youtube.jpg` is the previous poster (the video's YouTube
   thumbnail) and is no longer used by any page.
 
