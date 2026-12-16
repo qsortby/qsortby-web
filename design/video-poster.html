@@ -1,106 +1,149 @@
-<!-- SOURCE OF public/video/qsortby-intro.jpg — the intro video's poster frame.
+<!-- SOURCE OF public/video/qsortby-intro-poster.jpg — the intro video's poster.
 
-     The video is click-to-play with preload="none", so for most visitors this
-     still IS the video block: it is what they see and never click. That makes it
-     a banner, not a thumbnail.
+     The video is click-to-play (components/IntroVideo.astro), so for most
+     visitors this still IS the video block.
 
-     It replaced a frame lifted from the video itself, for two reasons:
-     1. That frame showed two rows labelled PINNED and a "BOOST WINDOW" meter.
-        Neither exists in the app.
-     2. It was dark, while the play overlay on top of it is a WHITE ring with
-        --muted grey label text — an overlay designed for a light ground. The two
-        had never matched.
+     It shows Saltmoor, the site's demo store (src/catalog.ts), with the same
+     product thread and prices as the home hero (components/HeroFlow.astro):
+     Fig & Cedar Candle leads, Brass Wick Trimmer is its goes-with partner, the
+     cart offers that trimmer, and $64 against an $80 free-shipping line is
+     "$16 away". Change a price there and here together.
 
-     Centre is deliberately empty: the play ring and its "Watch the intro" label
-     land there.
+     No outcome numbers (no "average order $X → $Y"): the poster shows what the
+     app does, not what it earns.
 
-     CAVEAT LEFT OPEN: the video itself still plays the old material. Until it is
-     re-rendered, the poster is honest and the video behind it is not.
+     Layout rules the player imposes:
+     - Centre is kept clear: the big play button lands there.
+     - Nothing important below y≈730: on a phone the player's control bar
+       covers the bottom sixth of the frame.
 
-     Render: 1600×900, JPEG q90 → public/video/qsortby-intro.jpg -->
+     CAVEAT: the video itself still plays the earlier apparel-store material.
+
+     Render: 1600×900, JPEG q85 → public/video/qsortby-intro-poster.jpg
+     (open this file from design/ so the ../public paths resolve). -->
 <meta charset="utf-8">
 <style>
-@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:400;
-  src:url('file:///Users/qdn/GitHub/qsortby-web/public/fonts/bevietnam-400.woff2') format('woff2');}
-@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:500;
-  src:url('file:///Users/qdn/GitHub/qsortby-web/public/fonts/bevietnam-500.woff2') format('woff2');}
-@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:600;
-  src:url('file:///Users/qdn/GitHub/qsortby-web/public/fonts/bevietnam-600.woff2') format('woff2');}
-@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:700;
-  src:url('file:///Users/qdn/GitHub/qsortby-web/public/fonts/bevietnam-700.woff2') format('woff2');}
-@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:800;
-  src:url('file:///Users/qdn/GitHub/qsortby-web/public/fonts/bevietnam-800.woff2') format('woff2');}
+@font-face{font-family:'Be Vietnam Pro';font-weight:400;src:url('../public/fonts/bevietnam-400.woff2') format('woff2');}
+@font-face{font-family:'Be Vietnam Pro';font-weight:500;src:url('../public/fonts/bevietnam-500.woff2') format('woff2');}
+@font-face{font-family:'Be Vietnam Pro';font-weight:600;src:url('../public/fonts/bevietnam-600.woff2') format('woff2');}
+@font-face{font-family:'Be Vietnam Pro';font-weight:700;src:url('../public/fonts/bevietnam-700.woff2') format('woff2');}
 
 :root{
-  --ink:#1a1a1a; --ink-2:#474747; --muted:#6b6f76;
-  --green:#00a36b; --green-ink:#067a55; --green-soft:#e9f6f0; --green-line:#cbe8da;
-  --line:#e4e5e7; --surface:#fff;
+  --ink:#101317; --ink-2:#474747; --muted:#6b6f76; --faint:#9ca0a6;
+  --line:#e9eaed; --green:#0f7a54; --green-ink:#0b5b3e; --green-soft:#e9f6f0; --green-line:#cbe8da;
+  --btn:#111418;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{width:1600px;height:900px}
+html,body{width:1600px;height:900px;overflow:hidden}
 body{
-  font-family:'Be Vietnam Pro',system-ui,sans-serif; color:var(--ink);
+  position:relative; font-family:'Be Vietnam Pro',system-ui,sans-serif; color:var(--ink);
+  background:#efe9e0 url('../public/photos/store-shelf.webp') center 40% / cover no-repeat;
+}
+/* Soft light wash so the white cards sit on the photo instead of fighting it,
+   lighter in the middle where the play button goes. */
+body::before{
+  content:""; position:absolute; inset:0;
   background:
-    radial-gradient(90% 70% at 50% 42%, #ffffff 0%, rgba(255,255,255,0) 62%),
-    radial-gradient(120% 90% at 90% 6%, #edf8f3 0%, rgba(237,248,243,0) 55%),
-    linear-gradient(180deg,#fafbfa 0%, #f4f6f5 100%);
-  display:grid; grid-template-columns:1fr 340px 1fr; align-items:center;
-  padding:104px 88px 116px; gap:0;
+    linear-gradient(90deg, rgba(250,248,244,.62) 0%, rgba(250,248,244,.10) 42%, rgba(250,248,244,.10) 58%, rgba(250,248,244,.62) 100%),
+    linear-gradient(180deg, rgba(250,248,244,.10) 0%, rgba(250,248,244,0) 60%, rgba(20,18,14,.18) 100%);
 }
 
-.panel{
-  background:var(--surface); border:1px solid var(--line); border-radius:24px;
-  padding:26px 26px 28px;
-  box-shadow:0 2px 3px rgba(16,24,40,.04), 0 36px 64px -34px rgba(16,24,40,.24);
+.card{
+  position:absolute; background:#fff; border:1px solid rgba(16,24,40,.06); border-radius:22px;
+  box-shadow:0 1px 1px rgba(16,24,40,.04), 0 14px 30px -14px rgba(16,24,40,.25), 0 50px 90px -40px rgba(16,24,40,.35);
 }
-.panel.after{ border-color:var(--green-line); }
-.hd{
-  display:flex; align-items:baseline; justify-content:space-between;
-  padding:0 4px 18px; border-bottom:1px solid var(--line); margin-bottom:18px;
-}
-.hd b{font-size:23px; font-weight:700; letter-spacing:-.01em}
-.hd span{font-size:17px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
-.after .hd span{color:var(--green-ink)}
 
-.row{display:flex; align-items:center; gap:16px; padding:13px 10px; border-radius:13px}
-.row .n{width:26px; font-size:20px; font-weight:700; color:#b6bcc0; text-align:center; font-variant-numeric:tabular-nums}
-.row .th{width:44px; height:44px; border-radius:11px; background:#eceae4; flex:none}
-.row .bar{height:11px; border-radius:6px; background:#e8eaec; flex:1}
-.row .bar i{display:block; height:100%; border-radius:6px; background:#cfd4d8; width:var(--w)}
+/* ---------- logo ---------- */
+.logo{position:absolute; left:64px; top:30px; display:flex; align-items:center; gap:12px;
+  background:rgba(255,255,255,.92); padding:8px 16px 8px 12px; border-radius:999px;
+  box-shadow:0 8px 24px -14px rgba(16,24,40,.35)}
+.logo img{height:26px; display:block}
 
-.row.dead .th{background:#efedec}
-.row.dead .bar i{background:#dfe3e6}
-.row.dead{opacity:.66}
-.row.win{background:var(--green-soft); border:1px solid var(--green-line); padding:12px 9px}
-.row.win .n{color:var(--green-ink)}
-.row.win .th{background:#d8ece1}
-.row.win .bar{background:#cfe8db}
-.row.win .bar i{background:linear-gradient(90deg,var(--green),#2bd996)}
+/* ---------- store window (left) ---------- */
+.store{left:64px; top:100px; width:600px; padding:0 0 18px}
+.s-bar{display:flex; align-items:center; gap:22px; padding:18px 24px; border-bottom:1px solid var(--line)}
+.s-brand{font-family:Georgia,'Times New Roman',serif; letter-spacing:.28em; font-size:17px; font-weight:600}
+.s-nav{display:flex; gap:20px; font-size:14px; color:var(--muted)}
+.s-bag{margin-left:auto; width:20px; height:20px}
+.s-hd{display:flex; align-items:flex-end; justify-content:space-between; padding:14px 24px 12px}
+.s-k{font-size:12.5px; color:var(--muted)}
+.s-t{font-size:23px; font-weight:700; letter-spacing:-.02em; margin-top:2px}
+.s-sort{display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600; color:var(--green-ink);
+  background:var(--green-soft); border:1px solid var(--green-line); padding:7px 13px; border-radius:999px}
+.s-sort span{color:var(--muted); font-weight:500}
+.s-sort i{width:7px; height:7px; border-radius:50%; background:var(--green)}
+.grid{display:grid; grid-template-columns:repeat(3,1fr); gap:12px 16px; padding:0 24px}
+.tile .ph{position:relative; aspect-ratio:1/1; border-radius:14px; overflow:hidden; background:#f2f0ec}
+.tile .ph img{width:100%; height:100%; object-fit:cover; display:block}
+.tile .nm{font-size:14px; font-weight:600; margin-top:7px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.tile .pr{font-size:13.5px; color:var(--muted); margin-top:1px}
+.badge{position:absolute; left:9px; top:9px; font-size:11.5px; font-weight:600; padding:5px 10px; border-radius:999px;
+  background:var(--btn); color:#fff; display:flex; align-items:center; gap:5px}
+.badge.pair{background:#fff; color:var(--green-ink); border:1px solid var(--green-line)}
+.badge.out{background:rgba(255,255,255,.94); color:var(--ink-2); border:1px solid var(--line)}
+.tile.out .ph img{filter:grayscale(.85) brightness(1.08); opacity:.6}
+.tile.out .nm,.tile.out .pr{color:var(--faint)}
 
-.tag{font-size:16px; font-weight:700; padding:5px 11px; border-radius:999px; flex:none}
-.tag.out{background:#ebedee; color:#7c838a}
-.tag.up{background:var(--green); color:#fff}
-
-/* the centre stays empty — the play ring and its label sit here */
-.mid{display:grid; place-items:center; align-content:center; gap:0}
+/* ---------- cart drawer (right) ---------- */
+.cart{right:64px; top:100px; width:470px; padding:22px 24px 24px}
+.c-hd{display:flex; align-items:center; justify-content:space-between; padding-bottom:16px; border-bottom:1px solid var(--line)}
+.c-t{font-size:19px; font-weight:700}
+.c-t span{font-size:13px; font-weight:500; color:var(--muted); margin-left:8px}
+.c-x{width:30px; height:30px; border-radius:50%; border:1px solid var(--line); display:grid; place-items:center; color:var(--muted); font-size:15px}
+.line{display:flex; align-items:center; gap:14px; padding:16px 0}
+.line img{width:64px; height:64px; border-radius:12px; object-fit:cover; display:block}
+.line .nm{font-size:15.5px; font-weight:600}
+.line .sub{font-size:13px; color:var(--muted); margin-top:2px}
+.line .pr{margin-left:auto; font-size:15.5px; font-weight:600}
+.ship{background:#f6f6f4; border-radius:14px; padding:14px 16px}
+.ship p{font-size:14px}
+.ship b{color:var(--green-ink)}
+.bar{height:8px; border-radius:99px; background:#e4e5e2; margin-top:10px; overflow:hidden}
+.bar i{display:block; height:100%; width:80%; background:var(--green); border-radius:99px}
+.offer{margin-top:14px; background:var(--green-soft); border:1px solid var(--green-line); border-radius:16px; padding:14px 16px 8px}
+.offer h4{font-size:15.5px; font-weight:600; color:var(--green-ink); margin-bottom:4px}
+.o-row{display:flex; align-items:center; gap:12px; padding:8px 0}
+.o-row img{width:48px; height:48px; border-radius:10px; object-fit:cover; display:block; background:#fff}
+.o-row .nm{font-size:14.5px; font-weight:600}
+.o-row .pr{font-size:13px; color:var(--muted)}
+.o-row .add{margin-left:auto; background:var(--btn); color:#fff; font-size:13px; font-weight:600; padding:8px 16px; border-radius:10px}
+.chk{margin-top:16px; background:var(--btn); color:#fff; border-radius:14px; text-align:center; padding:15px; font-size:16px; font-weight:600}
 </style>
 
-<div class="panel">
-  <div class="hd"><b>Your order today</b><span>Manual</span></div>
-  <div class="row dead"><span class="n">1</span><span class="th"></span><span class="bar"><i style="--w:26%"></i></span><span class="tag out">Sold out</span></div>
-  <div class="row"><span class="n">2</span><span class="th"></span><span class="bar"><i style="--w:44%"></i></span></div>
-  <div class="row"><span class="n">3</span><span class="th"></span><span class="bar"><i style="--w:38%"></i></span></div>
-  <div class="row"><span class="n">4</span><span class="th"></span><span class="bar"><i style="--w:96%"></i></span></div>
-  <div class="row"><span class="n">5</span><span class="th"></span><span class="bar"><i style="--w:70%"></i></span></div>
-</div>
+<div class="logo"><img src="../public/logo.svg" alt="QSortby"></div>
 
-<div class="mid"></div>
+<section class="card store">
+  <div class="s-bar">
+    <span class="s-brand">SALTMOOR</span>
+    <nav class="s-nav"><span>Candles</span><span>Diffusers</span><span>Gifts</span></nav>
+    <svg class="s-bag" viewBox="0 0 24 24" fill="none" stroke="#101317" stroke-width="1.7" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+  </div>
+  <div class="s-hd">
+    <div><div class="s-k">Collections</div><div class="s-t">Home fragrance</div></div>
+    <div class="s-sort"><span>Sort</span><i></i>Best selling · live</div>
+  </div>
+  <div class="grid">
+    <div class="tile"><div class="ph"><img src="../public/products/photo/fig-candle.webp"><span class="badge">▲ Best seller</span></div><div class="nm">Fig &amp; Cedar Candle</div><div class="pr">$64</div></div>
+    <div class="tile"><div class="ph"><img src="../public/products/photo/wick-trimmer.webp"><span class="badge pair">Goes with #1</span></div><div class="nm">Brass Wick Trimmer</div><div class="pr">$22</div></div>
+    <div class="tile"><div class="ph"><img src="../public/products/photo/room-spray.webp"></div><div class="nm">Linen Room Spray</div><div class="pr">$28</div></div>
+    <div class="tile"><div class="ph"><img src="../public/products/photo/aroma-diffuser.webp"></div><div class="nm">Stone Aroma Diffuser</div><div class="pr">$149</div></div>
+    <div class="tile"><div class="ph"><img src="../public/products/photo/travel-trio.webp"></div><div class="nm">Travel Candle Set</div><div class="pr">$36</div></div>
+    <div class="tile out"><div class="ph"><img src="../public/products/photo/diffuser-refill.webp"><span class="badge out">Sold out · last</span></div><div class="nm">Reed Diffuser Refill</div><div class="pr">$18</div></div>
+  </div>
+</section>
 
-<div class="panel after">
-  <div class="hd"><b>After one sort</b><span>Live</span></div>
-  <div class="row win"><span class="n">1</span><span class="th"></span><span class="bar"><i style="--w:100%"></i></span><span class="tag up">&#9650; 3</span></div>
-  <div class="row"><span class="n">2</span><span class="th"></span><span class="bar"><i style="--w:73%"></i></span></div>
-  <div class="row"><span class="n">3</span><span class="th"></span><span class="bar"><i style="--w:46%"></i></span></div>
-  <div class="row"><span class="n">4</span><span class="th"></span><span class="bar"><i style="--w:40%"></i></span></div>
-  <div class="row dead"><span class="n">5</span><span class="th"></span><span class="bar"><i style="--w:26%"></i></span><span class="tag out">Sold out</span></div>
-</div>
+<aside class="card cart">
+  <div class="c-hd"><div class="c-t">Your cart<span>1 item</span></div><div class="c-x">×</div></div>
+  <div class="line">
+    <img src="../public/products/photo/fig-candle.webp">
+    <div><div class="nm">Fig &amp; Cedar Candle</div><div class="sub">Qty 1</div></div>
+    <div class="pr">$64</div>
+  </div>
+  <div class="ship"><p><b>$16</b> away from free shipping</p><div class="bar"><i></i></div></div>
+  <div class="offer">
+    <h4>Goes well with this</h4>
+    <div class="o-row"><img src="../public/products/photo/wick-trimmer.webp"><div><div class="nm">Brass Wick Trimmer</div><div class="pr">$22</div></div><span class="add">Add</span></div>
+    <div class="o-row"><img src="../public/products/photo/candle-snuffer.webp"><div><div class="nm">Candle Snuffer</div><div class="pr">$19</div></div><span class="add">Add</span></div>
+  </div>
+  <div class="chk">Checkout · $64</div>
+</aside>
