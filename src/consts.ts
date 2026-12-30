@@ -24,8 +24,8 @@ export const APP_STORE_URL = "https://apps.shopify.com/qsortby";
 // DEMO_URL is therefore both the no-JS fallback and what a cmd-click or a
 // copied link resolves to, so it has to stay a real page: it's the server-
 // rendered booking page for the same event, not a marketing URL.
-export const DEMO_URL = "https://qdn.qone.work/desk/qsortby/book/demo";
-export const DEMO_SCRIPT_URL = "https://qdn.qone.work/book.js";
+export const DEMO_URL = "https://qdn.qone.vn/desk/qsortby/book/demo";
+export const DEMO_SCRIPT_URL = "https://qdn.qone.vn/book.js";
 // Test mode swaps in the product's test key, which books against the same
 // event without touching the real calendar. On automatically in `astro dev`;
 // PUBLIC_DEMO_TEST=1 forces it on for a production build, so `npm run preview`
@@ -44,7 +44,7 @@ export const DEMO_EVENT = "demo";
 // setting: keep it bottom-right, above our launcher. The 20px offset is pinned
 // on the script tag. Same host as book.js: the widget takes its API origin
 // from its own src, so it has to stay on qdn.
-export const SUPPORT_WIDGET_URL = "https://qdn.qone.work/widget.js";
+export const SUPPORT_WIDGET_URL = "https://qdn.qone.vn/widget.js";
 
 // User guide — canonical page lives at /guide; also served on the guide.qsortby.com
 // subdomain (same Netlify site, see netlify.toml). Point links at the subdomain.
